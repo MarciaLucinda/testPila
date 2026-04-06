@@ -59,6 +59,15 @@ import { SupabaseService, Pila } from './supabase.service';
    <div style="height: 16px;"></div>          
   <hr>
   <br>
+   <button mat-raised-button color="primary" type="button" (click)="Peek()"> 
+              {{  'Peek' }}
+            </button>
+             <p><strong>Nota:</strong> El botón "Peek" mostrará el último elemento añadido  sin eliminarlo en un snackbar</p>
+     <div style="height: 16px;"></div>          
+  <hr>
+  <br>
+    
+
             <button mat-raised-button color="primary" type="submit" >
               {{  'Get Max' }}
             </button>
@@ -129,12 +138,25 @@ export class RegistroComponent {
 
   async registrar() {
 const maximo = Math.max(...this.pila.map(item => item.id));
-console.log(maximo); // Resultado: 20
+console.log(maximo);
 this.numeroMaximo = maximo;
 this.snackBar.open(`El valor máximo en la pila es: ${maximo}`, 'Cerrar', {
   duration: 3000,
 });
   }
+
+async Peek() {
+  if (this.pila.length > 0) {
+    const top = this.pila[this.pila.length - 1];
+    this.snackBar.open(`El último elemento añadido es: ${top.id}`, 'Cerrar', {
+      duration: 3000,
+    });
+  } else {
+    this.snackBar.open('La pila está vacía', 'Cerrar', {
+      duration: 3000,
+    });
+  }
+}
 
     async Push(pushValue : number) {
       console.log(pushValue);
